@@ -1,5 +1,5 @@
 blueprint:
-  name: ZEN32 and ZEN35 Scene and State (Z-Wave JS)(v2026.9.5)
+  name: ZEN32 and ZEN35 Scene and State (Z-Wave JS)(v2026.12.0)
   description: >
     Trigger on button press with LED state tracking for Zooz ZEN32 or ZEN35.
 
@@ -1218,7 +1218,7 @@ action:
               - service: zwave_js.set_config_parameter
                 data:
                   parameter: "{{ parameter.brightness }}"
-                  value: "{{ condition.brightness if not (night_led_brightness != '99' and in_nighttime and schedule_set) else night_led_brightness }}"
+                  value: "{{ condition.brightness if not (night_led_brightness_input != '99' and in_nighttime and schedule_set) else night_led_brightness }}"
                 target: { device_id: "{{ controller_id }}" }
 
     - conditions: >
